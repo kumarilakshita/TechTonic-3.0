@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard Event Visualizer - kumarilakshita</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="board">
+    <header class="heading">
+      <h1>Key tester</h1>
+      <p id="hint">Press any key to begin</p>
+    </header>
+
+    <div class="keycap" id="keycap" aria-hidden="true">
+      <span class="keycap-label" id="keycap-label">?</span>
+    </div>
+
+    <dl class="readout" aria-live="polite">
+      <div class="field">
+        <dt>event.key</dt>
+        <dd id="key-value">—</dd>
+      </div>
+      <div class="field">
+        <dt>event.code</dt>
+        <dd id="code-value">—</dd>
+      </div>
+      <div class="field">
+        <dt>modifiers</dt>
+        <dd class="modifiers">
+          <span class="modifier" id="mod-ctrl">Ctrl</span>
+          <span class="modifier" id="mod-shift">Shift</span>
+          <span class="modifier" id="mod-alt">Alt</span>
+          <span class="modifier" id="mod-meta">Meta</span>
+        </dd>
+      </div>
+      <div class="field">
+        <dt>repeat</dt>
+        <dd id="repeat-value">false</dd>
+      </div>
+    </dl>
+
+    <section class="history">
+      <h2>Recent presses</h2>
+      <ol id="history" class="history-list"></ol>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
