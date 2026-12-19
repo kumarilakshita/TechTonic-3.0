@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Studio — Text-to-Speech Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio">
+    <header class="studio__header">
+      <h1>Voice Studio</h1>
+      <p>Type it. Pick a voice. Hear it come alive.</p>
+    </header>
+
+    <section class="panel">
+      <label class="panel__label" for="text-input">Script</label>
+      <textarea
+        id="text-input"
+        class="panel__textarea"
+        rows="6"
+        maxlength="500"
+        placeholder="Type or paste the words you want spoken aloud…"
+      >Welcome to Voice Studio! Adjust the voice, speed and pitch, then press Speak.</textarea>
+      <div class="panel__meta">
+        <span id="char-count">0 / 500</span>
+      </div>
+    </section>
+
+    <section class="panel grid">
+      <div class="field">
+        <label class="panel__label" for="voice-select">Voice</label>
+        <select id="voice-select" class="panel__select">
+          <option value="">Loading voices…</option>
+        </select>
+        <p id="voice-info" class="field__hint"></p>
+      </div>
+
+      <div class="field">
+        <label class="panel__label" for="rate">Speed <output id="rate-value" for="rate">1.0×</output></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" />
+      </div>
+
+      <div class="field">
+        <label class="panel__label" for="pitch">Pitch <output id="pitch-value" for="pitch">1.0</output></label>
+        <input type="range" id="pitch" min="0" max="2" step="0.1" value="1" />
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="speak-btn" class="btn btn--primary" type="button">Speak</button>
+      <button id="stop-btn" class="btn btn--ghost" type="button" disabled>Stop</button>
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
